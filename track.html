@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Investment Tracker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container, .status-page {
+      max-width: 500px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h1, h2, h3 {
+      margin-bottom: 1rem;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00c6ff;
+    }
+    .card {
+      background: rgba(79, 172, 254, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .hidden {
+      display: none;
+    }
+    .logo {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+    .company-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Input -->
+  <div class="container" id="loginPage">
+    <!-- Company branding -->
+    <img src="logo.jpg" alt="Company Logo" class="logo">
+    <div class="company-name">ChainLogic Investments</div>
+
+    <h1>Investment Tracker</h1>
+    <form id="loginForm">
+      <label for="userId">Enter your ID:</label>
+      <input type="text" id="userId" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Page 2: Status -->
+  <div class="status-page hidden" id="statusPage">
+    <h2 id="welcome"></h2>
+    <div class="card">
+      <h3>Return Amount of Investment</h3>
+      <p id="returnAmount"></p>
+    </div>
+    <h3>Investment Status</h3>
+    <div class="card" id="details"></div>
+  </div>
+
+  <script>
+    // Manual user data
+    const users = {
+      "user123": {
+        name: "Alice",
+        returnAmount: "$500",
+        plan: "Starter",
+        amount: "$300",
+        duration: "30 days",
+        startDate: "1/2/26",
+        status: "Active till 1/3/26"
+      },
+      "user456": {
+        name: "Bob",
+        returnAmount: "$1200",
+        plan: "Premium",
+        amount: "$1000",
+        duration: "60 days",
+        startDate: "1/1/26",
+        status: "Active till 3/1/26"
+      }
+    };
+
+    const form = document.getElementById("loginForm");
+    const loginPage = document.getElementById("loginPage");
+    const statusPage = document.getElementById("statusPage");
+    const welcome = document.getElementById("welcome");
+    const returnAmount = document.getElementById("returnAmount");
+    const details = document.getElementById("details");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const userId = document.getElementById("userId").value.trim();
+      const user = users[userId];
+
+      if (user) {
+        // Hide login page, show status page
+        loginPage.classList.add("hidden");
+        statusPage.classList.remove("hidden");
+
+        // Fill in user details
+        welcome.textContent = `Welcome ${user.name}`;
+        returnAmount.textContent = user.returnAmount;
+        details.innerHTML = `
+          <p><strong>Plan:</strong> ${user.plan}</p>
+          <p><strong>Amount:</strong> ${user.amount}</p>
+          <p><strong>Duration:</strong> ${user.duration}</p>
+          <p><strong>Start date:</strong> ${user.startDate}</p>
+          <p><strong>Status:</strong> ${user.status}</p>
+        `;
+      } else {
+        alert("User not found!");
+      }
+    });
+  </script>
+</body>
+</html>
